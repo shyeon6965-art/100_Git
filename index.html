@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Table</title><meta name="report-version" content="07273267d10a1b7906c5f5dfc790374f35ff0f85d0cbe4bd78999cc0cd2a0467"><style>
+<title>Table</title><meta name="report-version" content="8444a2cae87df20fecca5dc070e81164566b472f7a7bce0f18e26c13dd60eca0"><style>
 *{box-sizing:border-box} body{margin:0;font-family:'Malgun Gothic','Segoe UI',sans-serif;font-size:14px;color:#1e293b;background:#f5f7fa}
 header{padding:10px 16px;background:#26303d;color:#fff} header b{font-size:16px} header span{color:#b9c4d2;margin-left:12px;font-size:12px}
 nav{display:flex;gap:2px;padding:8px 16px 0;background:#e6ebf1;border-bottom:1px solid #c5ced8;flex-wrap:wrap}
@@ -18,9 +18,20 @@ button.save{padding:3px 10px;border:1px solid #8a93a0;border-radius:4px;backgrou
 button.save:hover{background:#e2e8f0} .bar{margin:0 0 10px} .fig .bar{margin:0 0 6px}
 @media (max-width:900px){.fig{width:100%}.grip{display:none!important}} @media print{.bar{display:none}.grip{display:none!important}.fig{display:none!important}.sheet{display:block!important}nav{display:none}}
 
+.fig img.part{display:block;margin:0 0 6px} .fighead{margin:0 0 6px;font-size:12px;color:#8a93a0;white-space:pre-line} .fig .fighead{color:#b8bec9} .pickhid{display:none!important}
+.piclist{position:relative;display:inline-block;margin:0 0 0 2px;font-size:14px;vertical-align:middle}
+.piclist summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:5px 13px;border:1px solid #666;border-radius:8px;background:#2d2d2d;color:#eee;font:inherit;white-space:nowrap;user-select:none}
+.piclist summary::-webkit-details-marker{display:none}
+.piclist summary::before{content:"";border:4px solid transparent;border-left:6px solid currentColor;border-right:0;transition:transform .12s}
+.piclist[open] summary::before{transform:rotate(90deg)} .piclist summary:hover,.piclist[open] summary{background:#3a3a3a;border-color:#8a8a8a}
+.piclist .rl{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:260px;width:max-content;max-width:min(760px,92vw);max-height:60vh;overflow:auto;padding:6px;border-radius:12px;background:#1f1f1f;border:1px solid #3a3a3a;box-shadow:0 10px 28px rgba(0,0,0,.55);color:#e8e8e8}
+.piclist .rl>div:first-child{display:flex;gap:6px;padding:2px 2px 8px;margin-bottom:4px;border-bottom:1px solid #333}
+.piclist .rl button{padding:3px 10px;border:0;border-radius:8px;background:#333;color:#e8e8e8;cursor:pointer;font:inherit;font-size:12px} .piclist .rl button:hover{background:#444}
+.piclist .rl label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:12px;white-space:nowrap} .piclist .rl label:hover{background:#2c2c2c}
+.piclist .rl input{accent-color:#4f8cff;width:16px;height:16px;margin:0;flex:none}
+
 .rawsave{display:none} .fig.chart .rawsave,.fig.rawonly .rawsave{display:inline-block} .fig.chart button[onclick^="saveImage"]{display:none}
 .chartbox{display:none} .fig.chart .chartbox,.fig.rawonly .chartbox{display:block} .fig.chart img{display:none}
-.pickcv{display:none;max-width:100%;height:auto;border:1px solid #d6dce3} .pickcv.on{display:block} .pickhid{display:none!important} .fig.chart .pickcv.on,.wfhost.chart .pickcv.on,.wfhost.rawonly .pickcv.on{display:none}
 .rawbar{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:0 0 6px;font-size:12px} .rawbar label{cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px} .rawbar .sp{width:1px;height:16px;background:rgba(128,138,155,.55);margin:0 4px}
 .rawbar select,.rawbar input[type=text]{font-size:12px;padding:1px 3px} .rawbar input[type=text]{width:68px} .rawbar button{font-size:12px;padding:1px 8px;cursor:pointer}
 .plots.h{display:flex;gap:6px;overflow-x:auto} .plots canvas{background:#fff;border:1px solid #d6dce3;cursor:crosshair;touch-action:none;display:block;margin:0 0 6px;max-width:100%}
@@ -44,6 +55,7 @@ body.cmp td[data-f] a,body.cmp td[data-pg] a{pointer-events:none}
 #cmp figcaption{font-size:12px;color:#cfcfcf;margin:0 0 4px;white-space:pre-line} #cmp figcaption span{color:#e5b25d;margin-right:6px}
 #cmp .cmplist{position:relative;font-size:12px;display:inline-block} #cmp .cmplist summary{cursor:pointer;padding:3px 8px;border:1px solid #666;border-radius:4px;background:#2d2d2d;color:#eee} #cmp .cmplist .rl{position:absolute;z-index:8;top:100%;left:0;min-width:220px;max-height:300px;overflow:auto;background:#2d2d2d;color:#eee;border:1px solid #666;padding:6px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #cmp img{width:100%;height:auto;background:#fff;cursor:zoom-in;display:block} #cmp figure.big img{cursor:zoom-out}
+#cmp .parts .fighead{margin:0 0 4px;font-size:12px;color:#bbb;white-space:pre-line} #cmp .parts img{margin:0 0 4px}
 #cmpOver{display:none} #cmpOver{color:#eee} #cmpOver .chartbox{display:block} #cmpOver .rawbar label{color:#eee} #cmpOver .chartnote{color:#bbb} #cmpOver .rawlist summary,#cmpOver .rawlist .rl{background:#2d2d2d;color:#eee;border-color:#666} #cmpOver .rawbar select,#cmpOver .rawbar input[type=text],#cmpOver .rawbar button{background:#2d2d2d;color:#eee;border:1px solid #666} #cmp .tile canvas{width:100%;height:260px;background:#fff;border-radius:4px;display:block}
 @media print{.cmpbar{display:none!important}#cmp{display:none!important}}
 
@@ -130,7 +142,7 @@ figure.xc{border-radius:6px;overflow:hidden}
 @keyframes save-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.save-progress::before{animation:none}}
 .wfhost .chartbox{display:none} .wfhost.chart .chartbox,.wfhost.rawonly .chartbox{display:block}
-.wfhost.chart #waveform-image,.wfhost.rawonly #waveform-image,.wfhost.chart #waveform-download,.wfhost.rawonly #waveform-download{display:none}
+.wfhost.chart .partbox,.wfhost.rawonly .partbox,.wfhost.chart #waveform-image,.wfhost.rawonly #waveform-image,.wfhost.chart #waveform-download,.wfhost.rawonly #waveform-download{display:none}
 .wfhost .plots canvas{max-width:100%}
 .cmpbar{position:sticky;top:0;z-index:6} .cmpbar label{white-space:nowrap}
 #cmp figcaption[data-desc]::after{content:attr(data-desc);display:block;margin-top:3px;color:#9fc4f0} .waveform-desc{margin:2px 0 8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;opacity:.85}
@@ -257,7 +269,7 @@ ExtOff_SLC_ExtOff_1usRMS · max"></template><template data-figure="f49" data-raw
 ExtOff / 5usRMS / X1 · max"></template><template data-figure="f50" data-raw="raws/c93ae0335a8b6e440358d26824f0aecd5d066707b135ef612407eaa3fa81a3b4.txt"><img data-src="waveforms/a227d237bc2b255bcf178f176f1aae97be781b54528cad98d9aab55cfd87bc13.png" alt="RD!M29 · Peak / SLC
 ExtOff / 5usRMS / X4 · max"></template><template data-figure="f51" data-raw="raws/ca468fdaf6544146a9df0baf970b52c1f9b663989e0baf2f2d6bc2dcabc0918e.txt"><img data-src="waveforms/ae3eb44517a760b20e6172d5370df61015ae448fc1ed2e5ba34772bc271ba8a1.png" alt="RD!M30 · Peak / SLC
 ExtOff / 10usRMS / X1 · max"></template><template data-figure="f52" data-raw="raws/0429f1ccddbe8936e2207c8c929f22593f55a9be68644f7a29b2ced993fa513c.txt"><img data-src="waveforms/138c2fb23a014e84586433d02537c0d121fd5a40e0878952a2ca20104a6a43ec.png" alt="RD!M32 · Peak / SLC
-ExtOff / 10usRMS / X4 · max"></template></div></div></section></main><script type="application/json" id="tab-data">[{"id": "c9b56afc4e8e453297ec1b96f067330b", "parent": "", "name": "V9", "hasSheets": false}, {"id": "7780ffacc80c43cca6a85a971044f91f", "parent": "", "name": "V10", "hasSheets": false}, {"id": "06633fd62be54945af64f27aa2149fd8", "parent": "c9b56afc4e8e453297ec1b96f067330b", "name": "Ph1", "hasSheets": false}, {"id": "06686e367e63479799cb271d45f4b715", "parent": "c9b56afc4e8e453297ec1b96f067330b", "name": "Ph2", "hasSheets": false}, {"id": "ffbe1ad5aaa14d878ed2c41aa7350eb5", "parent": "7780ffacc80c43cca6a85a971044f91f", "name": "Ph1", "hasSheets": false}, {"id": "8fd56f865548475a985dd996ae8e60e5", "parent": "7780ffacc80c43cca6a85a971044f91f", "name": "Ph2", "hasSheets": false}, {"id": "70a1e3fe2da24ade98b7e453da0aa876", "parent": "06686e367e63479799cb271d45f4b715", "name": "basic", "hasSheets": false}, {"id": "895db53f6bbc4caba78dc64dfb3942cc", "parent": "06686e367e63479799cb271d45f4b715", "name": "cmd", "hasSheets": false}, {"id": "79ef9ef4559842e2b973d72cfa5b7884", "parent": "06633fd62be54945af64f27aa2149fd8", "name": "ERS", "hasSheets": true}, {"id": "375c398c39b0470691591fab1c07af93", "parent": "06633fd62be54945af64f27aa2149fd8", "name": "PGM", "hasSheets": true}, {"id": "c10739967d2a448cb7c67682a51e7de7", "parent": "06633fd62be54945af64f27aa2149fd8", "name": "RD", "hasSheets": true}]</script><dialog id="waveform" class="waveform-panel" aria-labelledby="waveform-title">
+ExtOff / 10usRMS / X4 · max"></template></div></div></section></main><script type="application/json" id="tab-data">[{"id": "c9b56afc4e8e453297ec1b96f067330b", "parent": "", "name": "V9", "hasSheets": false}, {"id": "7780ffacc80c43cca6a85a971044f91f", "parent": "", "name": "V10", "hasSheets": false}, {"id": "ffbe1ad5aaa14d878ed2c41aa7350eb5", "parent": "7780ffacc80c43cca6a85a971044f91f", "name": "Ph1", "hasSheets": false}, {"id": "8fd56f865548475a985dd996ae8e60e5", "parent": "7780ffacc80c43cca6a85a971044f91f", "name": "Ph2", "hasSheets": false}, {"id": "70a1e3fe2da24ade98b7e453da0aa876", "parent": "06686e367e63479799cb271d45f4b715", "name": "basic", "hasSheets": false}, {"id": "895db53f6bbc4caba78dc64dfb3942cc", "parent": "06686e367e63479799cb271d45f4b715", "name": "cmd", "hasSheets": false}, {"id": "79ef9ef4559842e2b973d72cfa5b7884", "parent": "06633fd62be54945af64f27aa2149fd8", "name": "ERS", "hasSheets": true}, {"id": "375c398c39b0470691591fab1c07af93", "parent": "06633fd62be54945af64f27aa2149fd8", "name": "PGM", "hasSheets": true}, {"id": "c10739967d2a448cb7c67682a51e7de7", "parent": "06633fd62be54945af64f27aa2149fd8", "name": "RD", "hasSheets": true}, {"id": "06633fd62be54945af64f27aa2149fd8", "parent": "91f11b52c7544bb281b92ba8a85afef7", "name": "Ph1", "hasSheets": false}, {"id": "06686e367e63479799cb271d45f4b715", "parent": "91f11b52c7544bb281b92ba8a85afef7", "name": "Ph2", "hasSheets": false}, {"id": "91f11b52c7544bb281b92ba8a85afef7", "parent": "c9b56afc4e8e453297ec1b96f067330b", "name": "aa", "hasSheets": false}, {"id": "0ce463e20025400194a40f9ad826ce8b", "parent": "c9b56afc4e8e453297ec1b96f067330b", "name": "bb", "hasSheets": false}, {"id": "554950fed9ff4fa09cbd7027e1f247df", "parent": "0ce463e20025400194a40f9ad826ce8b", "name": "ph1", "hasSheets": false}, {"id": "6d96f908869b4a648974b3baa76bef76", "parent": "554950fed9ff4fa09cbd7027e1f247df", "name": "ERS", "hasSheets": false}, {"id": "a186a54758514878ad9d960986071227", "parent": "554950fed9ff4fa09cbd7027e1f247df", "name": "PGM", "hasSheets": false}, {"id": "195d83d362d24648b5f9b8e5ebc1a321", "parent": "554950fed9ff4fa09cbd7027e1f247df", "name": "RD", "hasSheets": false}, {"id": "35a3fb8e50d54a08bd976d1e20df2f33", "parent": "0ce463e20025400194a40f9ad826ce8b", "name": "ph2", "hasSheets": false}]</script><dialog id="waveform" class="waveform-panel" aria-labelledby="waveform-title">
 <div class="waveform-resize" role="separator" tabindex="0" aria-label="파형 창 너비"
      aria-orientation="vertical" aria-controls="waveform-content" title="드래그하여 창 너비 조절"></div>
 <div id="waveform-content" class="waveform-content wfhost">
@@ -534,6 +546,32 @@ function saveTableImg(button){var sheets=sheetsOf(button);
   sheets.forEach(function(sh,n){setTimeout(function(){var was=sh.style.display,sec=sh.closest("section"),hid=sec&&sec.hidden;if(hid)sec.hidden=false;sh.style.display="block";                        // a sheet of another tab is hidden: show it for a moment to measure it
     try{tableToPng(Array.prototype.slice.call(sh.querySelectorAll("table")),safe(sh.querySelector("h2").textContent,"sheet"+(n+1)));}finally{sh.style.display=was;if(hid)sec.hidden=true;}},n*400);});}
 
+function partNames(titles){var toks=titles.map(function(t){return String(t).replace(/\.(csv|xlsx?|txt)\b/gi,"").split(/[\s_.·]+/).filter(Boolean);});      // the part of each title that differs from the others
+  if(toks.length<2)return titles.map(function(){return "";});
+  var n=Math.min.apply(null,toks.map(function(a){return a.length;})),p=0,s=0;
+  while(p<n&&toks.every(function(a){return a[p]===toks[0][p];}))p++;
+  while(s<n-p&&toks.every(function(a){return a[a.length-1-s]===toks[0][toks[0].length-1-s];}))s++;
+  return toks.map(function(a){return a.slice(p,a.length-s).join("_");});}
+function partFile(base,titles,i){var w=Math.max(2,String(titles.length).length),num=String(i+1);while(num.length<w)num="0"+num;
+  var sh=partNames(titles)[i],s=sh?safe(sh,"").slice(0,60):"";return base+"_"+num+(s?"_"+s:"");}
+function partImgs(box){return Array.prototype.slice.call(box.querySelectorAll("img.part"));}
+function partSaves(box,base,all){var imgs=partImgs(box),titles=imgs.map(function(i){return i.alt;}),out=[];      // [{name,href}]: the charts that are shown (all=true: every chart)
+  if(!imgs.length){var one=box.querySelector("img");if(one)out.push({name:base+".jpg",href:one.src});return out;}
+  imgs.forEach(function(img,i){if(all||!img.classList.contains("pickhid"))out.push({name:partFile(base,titles,i)+".jpg",href:img.src});});return out;}
+function partList(box,bar){var imgs=partImgs(box);if(imgs.length<2||!bar||box._partList)return;box._partList=1;
+  var det=document.createElement("details");det.className="piclist";
+  det.innerHTML='<summary></summary><div class="rl"><div><button type="button" class="all">전체 선택</button> <button type="button" class="non">전체 해제</button></div></div>';
+  var rl=det.querySelector(".rl"),boxes=[];
+  function apply(){var n=0;boxes.forEach(function(cb,i){imgs[i].classList.toggle("pickhid",!cb.checked);if(cb.checked)n++;});det.querySelector("summary").textContent="목록 "+n+"/"+imgs.length;}
+  imgs.forEach(function(img,i){var lab=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!img.classList.contains("pickhid");cb.onchange=apply;lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(img.alt||"차트 "+(i+1)));rl.appendChild(lab);boxes.push(cb);});
+  rl.querySelector(".all").onclick=function(){boxes.forEach(function(cb){cb.checked=true;});apply();};
+  rl.querySelector(".non").onclick=function(){boxes.forEach(function(cb){cb.checked=false;});apply();};
+  bar.insertBefore(det,bar.querySelector(".close-form"));apply();}
+function partReset(box,bar){var d=bar&&bar.querySelector(".piclist");if(d)d.remove();box._partList=0;}
+function partsAuto(){var f=document.querySelector(".fig:target");if(f)partList(f,f.querySelector(".bar"));}
+window.addEventListener("hashchange",partsAuto);window.addEventListener("load",partsAuto);
+
 (function(){try{var c=document.createElement("canvas");c.width=c.height=9;var g=c.getContext("2d"),gr=g.createRadialGradient(4.5,4.5,0,4.5,4.5,4);   // the laser pointer of the main window over the charts
   gr.addColorStop(0,"rgba(255,40,40,.92)");gr.addColorStop(.35,"rgba(255,40,40,.6)");gr.addColorStop(1,"rgba(255,40,40,0)");g.fillStyle=gr;g.beginPath();g.arc(4.5,4.5,4,0,6.2832);g.fill();
   g.fillStyle="#ff1e1e";g.beginPath();g.arc(4.5,4.5,1.3,0,6.2832);g.fill();g.fillStyle="#ffebeb";g.beginPath();g.arc(4.5,4.5,.7,0,6.2832);g.fill();
@@ -784,31 +822,7 @@ function saveRaws(button){var sheet=scopeOf(button),seen={},ids=[],links=sheet.q
 function rawToggle(button){var fig=button.closest(".fig");
   if(fig.classList.contains("chart")){fig.classList.remove("chart");button.textContent="차트로 보기";return;}
   rawOpen(fig,function(){fig.classList.add("chart");button.textContent="그림으로 보기";});}
-// 그림 보기에서 한 값에 차트가 여러 개이면 어느 차트를 볼지 목록으로 고른다: 그림을 차트별로 잘라 이어 붙여 보여 준다 (차트 위치 box 는 rawdata 머리줄에 들어 있어서 rawdata 가 있는 그림만)
-function picShow(img,plots,on){var cv=img._pickCv;
-  if(on.every(Boolean)){if(cv)cv.classList.remove("on");img.classList.remove("pickhid");return;}
-  var W=img.naturalWidth,H=img.naturalHeight;if(!W)return;
-  var parts=[[0,plots[0].box[0]]];plots.forEach(function(p,i){if(on[i])parts.push(p.box);});
-  var hs=parts.map(function(b){return Math.max(1,Math.round((b[1]-b[0])*H));}),total=hs.reduce(function(a,b){return a+b;},0);
-  if(!cv){cv=img._pickCv=document.createElement("canvas");cv.className="pickcv";img.parentNode.insertBefore(cv,img.nextSibling);}
-  cv.width=W;cv.height=total;var g=cv.getContext("2d"),y=0;g.fillStyle="#fff";g.fillRect(0,0,W,total);
-  parts.forEach(function(b,k){g.drawImage(img,0,Math.round(b[0]*H),W,hs[k],0,y,W,hs[k]);y+=hs[k];});
-  cv.classList.add("on");img.classList.add("pickhid");}
-function picList(host,img,bar){if(img._pickList!==undefined)return;img._pickList=null;
-  rawLoad(host).then(function(meta){var plots=meta.plots;if(plots.length<2||!plots[0].box)return;
-    var on=plots.map(function(){return true;}),boxes=[],det=document.createElement("details");det.className="rawlist piclist";
-    det.innerHTML='<summary></summary><div class="rl"><div><button type="button" class="all">전체 선택</button> <button type="button" class="non">전체 해제</button></div></div>';
-    var rl=det.querySelector(".rl");
-    function apply(){var n=0;boxes.forEach(function(cb,i){on[i]=cb.checked;if(cb.checked)n++;});det.querySelector("summary").textContent="차트 "+n+"/"+plots.length;picShow(img,plots,on);}
-    plots.forEach(function(p,i){var lab=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.checked=true;cb.onchange=apply;lab.appendChild(cb);
-      lab.appendChild(document.createTextNode(" "+(p.t||"차트 "+(i+1))));rl.appendChild(lab);rl.appendChild(document.createElement("br"));boxes.push(cb);});
-    rl.querySelector(".all").onclick=function(){boxes.forEach(function(cb){cb.checked=true;});apply();};
-    rl.querySelector(".non").onclick=function(){boxes.forEach(function(cb){cb.checked=false;});apply();};
-    bar.insertBefore(det,bar.querySelector(".close-form"));img._pickList=det;apply();},function(){});}
-function picReset(img){if(img._pickList)img._pickList.remove();img._pickList=undefined;if(img._pickCv)img._pickCv.classList.remove("on");img.classList.remove("pickhid");}
-function picHref(img){var cv=img._pickCv;if(cv&&cv.classList.contains("on")){try{return cv.toDataURL("image/jpeg",.85);}catch(e){}}return img.src;}   // the picture as shown (the chosen charts), else the original
-function picAuto(){var f=document.querySelector(".fig:target");if(!f||!f.querySelector("script.raw"))return;var img=f.querySelector("img"),bar=f.querySelector(".bar");if(img&&bar)picList(f,img,bar);}
-function rawAuto(){var f=document.querySelector(".fig.rawonly:target");if(f)rawOpen(f);picAuto();}
+function rawAuto(){var f=document.querySelector(".fig.rawonly:target");if(f)rawOpen(f);}
 window.addEventListener("hashchange",rawAuto);window.addEventListener("load",rawAuto);
 
 var cmpOrder=[],cmpLast=null;
@@ -837,7 +851,9 @@ function cmpShow(){if(!cmpOrder.length)return;var grid=document.getElementById("
     if(td&&td.dataset.h){var hd=document.createElement("b");hd.textContent=td.dataset.h;hd.style.cssText="color:#fff;background:#3a6ea5;border-radius:3px;padding:1px 6px;margin-right:6px";cap.appendChild(hd);}
     cap.appendChild(document.createTextNode(h3?h3.textContent:id));var ds=td&&cmpDesc(td);if(ds)cap.dataset.desc=ds;
     var pic;
-    if(img){pic=document.createElement("img");pic.src=img.src;pic.alt=cap.textContent;pic.onclick=function(){cell.classList.toggle("big");};}
+    var imgs=Array.prototype.slice.call(src.querySelectorAll("img.part"));
+    if(imgs.length>1){pic=cmpParts(src,imgs,cell);}
+    else if(img){pic=document.createElement("img");pic.src=img.src;pic.alt=cap.textContent;pic.onclick=function(){cell.classList.toggle("big");};}
     else{pic=document.createElement("div");pic.className="tile";var cv=document.createElement("canvas");pic.appendChild(cv);var inf=document.createElement("div");inf.className="rawinfo";inf.textContent="차트 위에 커서를 올리면 값이 여기에 표시돼요";pic.appendChild(inf);cell.appendChild(cap);cell.appendChild(pic);grid.appendChild(cell);
       cmpTile(src,cv,inf);return;}
     cell.appendChild(cap);cell.appendChild(pic);grid.appendChild(cell);});
@@ -872,9 +888,14 @@ function cmpOverlay(){var box=document.getElementById("cmpOver");
     var view=new RawView(box,{plots:[{t:"차트 ("+count+"개)",tc:1,xl:first.xl,yl:first.yl,yr:first.yr,xr:xr,c:curves}]});view.layout(true);box._view=view;
     note.textContent="휠: 확대/축소 · 끌기: 이동 · Shift+휠: 세로 · 더블클릭: 차트 맞춤 · 이름을 누르면 숨김/보임";cmpDescNotes(note);});}
 function flatJpeg(cv){var t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;var q=t.getContext("2d");q.fillStyle="#fff";q.fillRect(0,0,t.width,t.height);q.drawImage(cv,0,0);return t.toDataURL("image/jpeg",.85);}   // a chart canvas is transparent: put it on white first (a JPEG has no transparency)
-function cmpSaveImg(){var figs=document.querySelectorAll("#cmpGrid figure"),used={};      // every picture of the comparison, one JPEG each
-  Array.prototype.forEach.call(figs,function(f,n){if(f.style.display==="none")return;var img=f.querySelector("img"),cv=f.querySelector("canvas"),href=img?img.src:(cv?flatJpeg(cv):"");if(!href)return;
-    var base=safe(f.querySelector("figcaption").textContent,"compare"+(n+1)),name=base,k=2;while(used[name])name=base+"_"+(k++);used[name]=1;setTimeout(function(){download(name+".jpg",href);},n*400);});}
+function cmpParts(src,imgs,cell){var box=document.createElement("div");box.className="parts";      // a cell with several charts: the header text and the charts stacked, as in the figure window
+  Array.prototype.forEach.call(src.querySelectorAll(".fighead"),function(h){var p=document.createElement("p");p.className="fighead";p.textContent=h.textContent;box.appendChild(p);});
+  imgs.forEach(function(im){var c=document.createElement("img");c.className="part";c.src=im.src;c.alt=im.alt;c.onclick=function(){cell.classList.toggle("big");};box.appendChild(c);});return box;}
+function cmpSaveImg(){var figs=document.querySelectorAll("#cmpGrid figure"),used={},count=0;      // every picture of the comparison, one JPEG each (a cell with several charts: one JPEG per chart)
+  Array.prototype.forEach.call(figs,function(f,n){if(f.style.display==="none")return;var parts=f.querySelectorAll("img.part"),img=f.querySelector("img"),cv=f.querySelector("canvas"),href=img?img.src:(cv?flatJpeg(cv):"");if(!href)return;
+    var base=safe(f.querySelector("figcaption").textContent,"compare"+(n+1)),stem=base,k=2;while(used[stem])stem=base+"_"+(k++);used[stem]=1;
+    if(parts.length>1){var titles=Array.prototype.map.call(parts,function(p){return p.alt;});Array.prototype.forEach.call(parts,function(p,i){setTimeout(function(){download(partFile(stem,titles,i)+".jpg",p.src);},(count++)*400);});return;}
+    setTimeout(function(){download(stem+".jpg",href);},(count++)*400);});}
 function cmpSaveRaw(){var v=document.getElementById("cmpOver")._view;if(!v)return;var plots=v.groups(),files=[],used={};      // split: one file per chart; one chart: one file (X matched like the other raw saves)
   plots.forEach(function(p,i){var base=rawName("compare"+(plots.length>1?"_"+(p.t||(i+1)):"")),name=base,k=2;while(used[name])name=base+"_"+(k++);used[name]=1;files.push({name:name+".csv",text:String.fromCharCode(65279)+rawCsv({plots:[p]})});});
   rawDownload(files);}
@@ -1233,6 +1254,24 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
       const template = document.createElement('template');
       template.dataset.figure = key;
       if (figure.raw?.path) template.dataset.raw = figure.raw.path;      // 차트로 보기 자료
+      const parts = (figure.parts || []).filter(part => part.path);
+      if (parts.length > 1) {                                           // 한 칸에 차트가 여러 개: 머리글 글자 + 차트마다 그림 한 장
+        template.dataset.title = figure.title;
+        for (const line of figure.header || []) {
+          const note = document.createElement('p');
+          note.className = 'fighead';
+          note.textContent = line;
+          template.content.append(note);
+        }
+        for (const part of parts) {
+          const piece = document.createElement('img');
+          piece.className = 'part';
+          piece.dataset.src = part.path;
+          piece.alt = part.title;
+          template.content.append(piece);
+        }
+        return template;
+      }
       const image = document.createElement('img');
       if (figure.path) image.dataset.src = figure.path;                  // 차트만 있는 그림에는 그림 파일이 없다
       image.alt = figure.title;
@@ -1439,6 +1478,22 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
     return safe(image.alt, 'figure') + (image.dataset.src.endsWith('.jpg') ? '.jpg' : '.png');   // 01 html 과 같은 파일 이름 규칙
   }
 
+  // 한 칸에 차트가 여러 개이면 차트마다 파일 하나: <그림이름>_<번호>_<다른 부분> (01 html 과 같은 규칙, partFile)
+  function templateParts(template) {
+    return Array.from(template.content.querySelectorAll('img.part[data-src]'));
+  }
+
+  function templateFiles(template) {
+    const parts = templateParts(template);
+    if (parts.length < 2) {
+      const image = template.content.querySelector('img');
+      return image && image.dataset.src ? [{src: image.dataset.src, name: imageName(image)}] : [];
+    }
+    const base = safe(template.dataset.title || parts[0].alt, 'figure');
+    const titles = parts.map(part => part.alt);
+    return parts.map((part, index) => ({src: part.dataset.src, name: partFile(base, titles, index) + (part.dataset.src.endsWith('.jpg') ? '.jpg' : '.png')}));
+  }
+
   function uniqueName(original, used) {
     const dot = original.lastIndexOf('.');
     let candidate = original;
@@ -1460,8 +1515,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
 
   async function saveAll(sheets, progress, groupTitle) {
     sheets = Array.isArray(sheets) ? sheets : [sheets];
-    const figures = sheets.flatMap(sheet => Array.from(sheet.querySelectorAll('template[data-figure]'),
-      template => template.content.querySelector('img')).filter(image => image && image.dataset.src));
+    const figures = sheets.flatMap(sheet => Array.from(sheet.querySelectorAll('template[data-figure]')).flatMap(templateFiles));
     const title = groupTitle || sheets[0].querySelector('h2').textContent;
     let directory;
     if (location.protocol !== 'file:' && typeof window.showDirectoryPicker === 'function') {
@@ -1481,12 +1535,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
     for (const [index, figure] of figures.entries()) {
       progress('그림 저장 중… ' + (index + 1) + ' / ' + figures.length);
       try {
-        const filename = uniqueName(imageName(figure), used);
+        const filename = uniqueName(figure.name, used);
         if (location.protocol === 'file:') {
-          startDownload(figure.dataset.src, filename);
+          startDownload(figure.src, filename);
           await new Promise(resolve => setTimeout(resolve, 250));
         } else {
-          const response = await fetch(figure.dataset.src);
+          const response = await fetch(figure.src);
           if (!response.ok) throw new Error('그림 응답 오류');
           const content = await response.arrayBuffer();
           if (directory) {
@@ -1531,17 +1585,45 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
   function show(index) {
     const template = images[index];
     const image = template.content.querySelector('img');
-    const source = image.dataset.src || '';
+    const pieces = templateParts(template);
+    const several = pieces.length > 1;                // 한 칸에 차트가 여러 개: 머리글 + 차트마다 그림 한 장을 위에서 아래로
+    const source = several ? pieces[0].dataset.src : image.dataset.src || '';
+    const name = template.dataset.title || image.alt;
+    const bar = panel.querySelector('.waveform-actions');
     resetChart();
+    if (host._partBox) host._partBox.remove();
+    host._partBox = null;
+    partReset(host, bar);
     host._rawSrc = template.dataset.raw || '';
     if (source) picture.src = source;
     else picture.removeAttribute('src');
-    picture.alt = image.alt;
-    title.textContent = image.alt;
+    picture.alt = name;
+    picture.hidden = several;
+    title.textContent = name;
     imageButton.hidden = !source;
-    imageButton.onclick = () => download(imageName(image), picHref(picture));      // 목록에서 고른 차트만 이어 붙인 그림이면 그것을
-    picReset(picture);
-    if (source && host._rawSrc) picList(host, picture, panel.querySelector('.waveform-actions'));      // 한 값에 차트가 여러 개면 어느 차트를 볼지 목록
+    if (several) {
+      const box = document.createElement('div');
+      box.className = 'partbox';
+      for (const note of template.content.querySelectorAll('.fighead')) box.append(note.cloneNode(true));
+      for (const piece of pieces) {
+        const part = document.createElement('img');
+        part.className = 'part';
+        part.src = piece.dataset.src;
+        part.alt = piece.alt;
+        box.append(part);
+      }
+      picture.after(box);
+      host._partBox = box;
+      partList(box, bar);                                            // 어느 차트를 볼지 목록 (고른 차트만 저장)
+      const titles = pieces.map(part => part.alt);
+      const stem = safe(name, 'figure');
+      imageButton.onclick = () => partImgs(box).forEach((part, index) => {
+        if (part.classList.contains('pickhid')) return;
+        setTimeout(() => download(partFile(stem, titles, index) + (part.src.includes('.png') ? '.png' : '.jpg'), part.src), index * 400);
+      });
+    } else {
+      imageButton.onclick = () => download(imageName(image), picture.src);
+    }
     chartButton.hidden = !host._rawSrc || !source;      // 그림과 차트가 둘 다 있을 때만 바꿔 보기
     rawSaveButton.hidden = true;
     if (host._rawSrc && !source) {                     // 차트만 있는 그림: 바로 차트로
@@ -1591,6 +1673,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
   panel.addEventListener('close', () => {
     if (panel.open) return;                       // 닫힘 알림이 늦게 와도, 그 사이 다시 연 그림은 지우지 않는다
     picture.removeAttribute('src');
+    if (host._partBox) host._partBox.remove();
+    host._partBox = null;
     resetChart();
     images = [];
     if (drag && grip.hasPointerCapture(drag.pointer)) grip.releasePointerCapture(drag.pointer);
@@ -1983,12 +2067,14 @@ function figureHost(template) {
   const image = template.content.querySelector('img');
   const host = document.createElement('div');
   const title = document.createElement('h3');
-  title.textContent = image ? image.alt : template.dataset.figure;
+  title.textContent = template.dataset.title || (image ? image.alt : template.dataset.figure);
   host.append(title);
-  if (image && image.dataset.src) {
+  for (const note of template.content.querySelectorAll('.fighead')) host.append(note.cloneNode(true));      // 한 칸에 차트가 여러 개일 때의 머리글
+  for (const piece of template.content.querySelectorAll('img[data-src]')) {
     const picture = document.createElement('img');
-    picture.src = image.dataset.src;
-    picture.alt = image.alt;
+    picture.src = piece.dataset.src;
+    picture.alt = piece.alt;
+    if (piece.classList.contains('part')) picture.className = 'part';
     host.append(picture);
   }
   host._rawSrc = template.dataset.raw || '';
