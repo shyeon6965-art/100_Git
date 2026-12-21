@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Table</title><meta name="report-version" content="9def779dfe23139ee61a20c0e6728067b3e3c698d5505d4152b93212bbab3965"><style>
+<title>Table</title><meta name="report-version" content="98a8bbaa4a477a03ef392a22cb7fd7c87bbb6feda84481666272a62a8b486e35"><style>
 *{box-sizing:border-box} body{margin:0;font-family:'Malgun Gothic','Segoe UI',sans-serif;font-size:14px;color:#1e293b;background:#f5f7fa}
 header{padding:10px 16px;background:#26303d;color:#fff} header b{font-size:16px} header span{color:#b9c4d2;margin-left:12px;font-size:12px}
 nav{display:flex;gap:2px;padding:8px 16px 0;background:#e6ebf1;border-bottom:1px solid #c5ced8;flex-wrap:wrap}
@@ -1404,8 +1404,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
       caption.hidden = !workbook;
       const note = sheet.querySelector('.sheet-description');
       if (note) {
-        note.textContent = button.dataset.historyDescription || '';
-        note.hidden = !note.textContent;
+        const written = button.dataset.historyDescription || '';
+        note.textContent = written || '설명 없음';                       // 설명을 안 쓴 기록은 '설명 없음'
+        note.classList.toggle('none', !written);
       }
       grid.setAttribute('aria-label', name + ' 표');
       waveformView.syncSaveButton(sheet);
@@ -1436,7 +1437,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
 </script><script>const waveformView = (() => {
   const panel = document.getElementById('waveform');
   const title = document.getElementById('waveform-title');
-  const description = document.getElementById('waveform-desc');      // 게시할 때 쓴 설명 (없으면 숨김)
+  const description = document.getElementById('waveform-desc');      // 게시할 때 쓴 설명 (없으면 '설명 없음')
   const picture = document.getElementById('waveform-image');
   const imageButton = document.getElementById('waveform-download');   // 그림 저장 - 01 의 그림 창과 같은 이름 규칙
   const grip = panel.querySelector('.waveform-resize');               // 왼쪽 가장자리를 끌어 창 너비 조절 (01 과 같음)
@@ -1710,8 +1711,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document
       .filter(template => template && template.content.querySelector('img'));
     if (!images.length) return;
     const note = link.closest('.sheet').querySelector('.sheet-description');
-    description.textContent = note && !note.hidden ? note.textContent : '';
-    description.hidden = !description.textContent;
+    const written = note && !note.classList.contains('none') ? note.textContent : '';
+    description.textContent = written || '설명 없음';               // 설명을 안 쓴 기록도 칸은 그대로 두고 '설명 없음'
+    description.classList.toggle('none', !written);
     show(0);
     if (!panel.open) panel.show();                    // 01 처럼 표를 가리지 않는 창: 열어 둔 채 다른 값을 눌러도 된다
     updateWidth();
@@ -2029,7 +2031,7 @@ function cmpKeep(td) {
   if (template) cmpKept.set(id, {host: figureHost(template), td: {label: cmpAddr(td), desc: cmpDescription(sheet, cmpVersion(sheet)), dataset: {h: td.dataset.h || ''}}});
 }
 
-// 101 에서 게시할 때 쓴 설명: 시트가 보여 주는 기록이 아니라 그 기록(version)의 설명. 없으면 빈 글자 (아무것도 안 쓴다)
+// 101 에서 게시할 때 쓴 설명: 시트가 보여 주는 기록이 아니라 그 기록(version)의 설명. 없으면 빈 글자 (화면에는 '설명 없음')
 function cmpDescription(sheet, version) {
   const item = sheet.querySelectorAll('.history-item')[version];
   return item ? item.dataset.historyDescription || '' : '';
@@ -2041,14 +2043,13 @@ function cmpDesc(td) {
   return sheet ? cmpDescription(sheet, cmpVersion(sheet)) : '';
 }
 
-// 비교 차트 아래 설명: 고른 그림마다 설정 설명이 있는 것만 한 줄씩
+// 비교 차트 아래 설명: 고른 그림마다 한 줄씩 (설명을 안 쓴 기록은 '설명 없음')
 function cmpDescNotes(note) {
   for (const id of cmpOrder) {
     const td = cmpTd(id);
-    const text = td ? cmpDesc(td) : '';
-    if (!text) continue;
+    if (!td) continue;
     const line = document.createElement('div');
-    line.textContent = cmpAddr(td) + ' : ' + text;
+    line.textContent = cmpAddr(td) + ' : ' + (cmpDesc(td) || '설명 없음');
     note.appendChild(line);
   }
 }
